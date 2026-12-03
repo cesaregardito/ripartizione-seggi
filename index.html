@@ -51,6 +51,13 @@ main{max-width:1000px;padding:6px 10px}
 .ballots .meta{grid-column:2}
 .ballots progress{grid-column:2}
 }
+
+/* Adapt vertical spacing to the available mobile viewport. */
+@media (orientation:portrait){
+main{--box-gap:clamp(6px,calc((100svh - 550px) / 6),30px)}
+header,.ballots,.summary,.list{margin-bottom:var(--box-gap)}
+.chart{margin-top:0}
+}
 </style></head><body><main><header><h1>Ripartizione dei seggi</h1><button id="reset">Azzera</button></header>
 <section class="ballots" aria-label="Totale schede"><div class="ballots-line"><label for="ballots">Voti totali <small style="display:block;color:var(--muted);font-weight:400;font-size:12px">Numero di schede</small></label><input id="ballots" class="votes" type="number" min="0" max="999999999" step="1" inputmode="numeric" placeholder="0"></div><progress id="scrutiny-progress" max="1" value="0" aria-label="Quota di schede attribuite alle liste"></progress><div class="meta" aria-live="polite"><span id="scrutiny-count">Totale schede non impostato</span><strong id="scrutiny-diff"></strong></div></section>
 <section class="summary" aria-label="Riepilogo"><div><small>Voti validi</small><strong id="total">0</strong></div><div><small>Quoziente</small><strong id="quota">—</strong></div><div><small>Seggi ai resti</small><strong id="remaining">—</strong></div></section>
